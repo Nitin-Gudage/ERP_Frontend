@@ -1,0 +1,441 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =============================================================================
+ * Hostinger-Inspired Electric Purple & Jet Obsidian Theme
+ * Full Light Mode + Dark Mode high-contrast system
+ * ============================================================================= */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Primary brand palette mapped cleanly to Hostinger Electric Purple */
+  --color-indigo-50: #f5f3ff;
+  --color-indigo-100: #ebe6ff;
+  --color-indigo-200: #d8ceff;
+  --color-indigo-300: #b8a6ff;
+  --color-indigo-400: #8c85ff;
+  --color-indigo-500: #7c5cff;
+  --color-indigo-600: #673de6;
+  --color-indigo-700: #5025d1;
+  --color-indigo-800: #3f1ca8;
+  --color-indigo-900: #2f147d;
+  --color-indigo-950: #1b0b4d;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f6f5fc;
+    color: #11101d;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Crisp Electric Purple focus ring on all form controls */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: #673de6;
+    box-shadow: 0 0 0 3px rgba(103, 61, 230, 0.18);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* =============================================================================
+ * LIGHT MODE — Crisp readability & WCAG-friendly contrast
+ * ============================================================================= */
+html:not(.dark) .bg-\[\#f5f4fa\] {
+  background-color: #f6f5fc;
+}
+
+html:not(.dark) .text-slate-900 {
+  color: #11101d;
+}
+
+html:not(.dark) .text-slate-800 {
+  color: #1e1c30;
+}
+
+html:not(.dark) .text-slate-700 {
+  color: #33304a;
+}
+
+html:not(.dark) .text-slate-600 {
+  color: #4f4b68;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #64607d;
+}
+
+html:not(.dark) .text-slate-400 {
+  color: #7c7896;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #8884a3;
+}
+
+/* Modal pop-in animation */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hostinger-style obsidian canvas with dramatic purple vertical light beams */
+.bg-hostinger-aura {
+  background-color: #09080f;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(103, 61, 230, 0.52) 0%, rgba(103, 61, 230, 0) 70%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, rgba(124, 92, 255, 0.45) 0%, rgba(124, 92, 255, 0) 70%),
+    linear-gradient(90deg, rgba(103, 61, 230, 0.14) 0%, rgba(103, 61, 230, 0.04) 20%, rgba(9, 8, 15, 0) 50%, rgba(103, 61, 230, 0.05) 80%, rgba(103, 61, 230, 0.16) 100%);
+}
+
+/* =============================================================================
+ * DARK MODE — True Hostinger Jet-Obsidian Surfaces + High-Contrast Text
+ * ============================================================================= */
+.dark body,
+.dark .bg-\[\#f5f4fa\],
+.dark .bg-\[\#f6f5fc\] {
+  background-color: #09080f !important;
+  color: #f3f1ff !important;
+}
+
+/* Elevated cards, modals, topbar, tables */
+.dark .bg-white,
+.dark .bg-white\/90 {
+  background-color: #131120 !important;
+}
+
+.dark .bg-white\/85 {
+  background-color: rgba(19, 17, 32, 0.88) !important;
+}
+
+/* Secondary / recessed surfaces (table headers, filter strips, inner info boxes) */
+.dark .bg-slate-50,
+.dark .bg-slate-50\/40,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/80,
+.dark .bg-slate-50\/90 {
+  background-color: #19162b !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #211d38 !important;
+}
+
+.dark .bg-slate-200,
+.dark .bg-slate-200\/70 {
+  background-color: #2a2546 !important;
+}
+
+/* Gradient headers (Modal header, PendingActionsCard header) in dark mode */
+.dark .from-indigo-50\/60,
+.dark .from-indigo-50\/80 {
+  background-image: linear-gradient(to right, rgba(103, 61, 230, 0.22), #161326 48%, #131120) !important;
+}
+
+/* Borders & Dividers */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/90,
+.dark .border-slate-300,
+.dark .divide-slate-100 > :not(:last-child),
+.dark .divide-slate-200 > :not(:last-child) {
+  border-color: #282344 !important;
+}
+
+/* High-contrast neutral typography */
+.dark .text-slate-900 {
+  color: #f8f7ff !important;
+}
+
+.dark .text-slate-800 {
+  color: #ebe8fa !important;
+}
+
+.dark .text-slate-700 {
+  color: #d4cfe8 !important;
+}
+
+.dark .text-slate-600 {
+  color: #b4add0 !important;
+}
+
+.dark .text-slate-500 {
+  color: #9b93ba !important;
+}
+
+.dark .text-slate-400 {
+  color: #847ca6 !important;
+}
+
+/* Semantic & Brand Tinted Surfaces in Dark Mode (no blinding white/pastel blocks!) */
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/30,
+.dark .bg-indigo-50\/40,
+.dark .bg-indigo-50\/50,
+.dark .bg-indigo-50\/60,
+.dark .bg-indigo-50\/70,
+.dark .bg-indigo-50\/80,
+.dark .bg-\[\#f5f3ff\] {
+  background-color: rgba(103, 61, 230, 0.2) !important;
+}
+.dark .bg-indigo-100,
+.dark .bg-indigo-100\/80 {
+  background-color: rgba(103, 61, 230, 0.28) !important;
+}
+.dark .border-indigo-200,
+.dark .border-indigo-200\/80,
+.dark .border-\[\#d8ceff\] {
+  border-color: rgba(140, 133, 255, 0.35) !important;
+}
+.dark .text-indigo-600,
+.dark .text-indigo-700,
+.dark .text-indigo-800,
+.dark .text-indigo-900,
+.dark .text-\[\#2f147d\] {
+  color: #ddd6fe !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/20,
+.dark .bg-emerald-50\/40,
+.dark .bg-emerald-50\/60,
+.dark .bg-emerald-50\/70,
+.dark .bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+.dark .bg-emerald-100,
+.dark .bg-emerald-100\/80 {
+  background-color: rgba(16, 185, 129, 0.24) !important;
+}
+.dark .border-emerald-200,
+.dark .border-emerald-300 {
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+.dark .text-emerald-600,
+.dark .text-emerald-700,
+.dark .text-emerald-800,
+.dark .text-emerald-900 {
+  color: #a7f3d0 !important;
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/50,
+.dark .bg-amber-50\/60,
+.dark .bg-amber-50\/70,
+.dark .bg-amber-50\/80 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+.dark .bg-amber-100,
+.dark .bg-amber-100\/85 {
+  background-color: rgba(245, 158, 11, 0.24) !important;
+}
+.dark .border-amber-200,
+.dark .border-amber-300 {
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+.dark .text-amber-600,
+.dark .text-amber-700,
+.dark .text-amber-800,
+.dark .text-amber-900 {
+  color: #fde68a !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-rose-50\/60,
+.dark .bg-rose-50\/70,
+.dark .bg-rose-50\/80,
+.dark .bg-\[\#fff0f5\] {
+  background-color: rgba(244, 63, 94, 0.17) !important;
+}
+.dark .bg-rose-100,
+.dark .bg-rose-100\/85 {
+  background-color: rgba(244, 63, 94, 0.25) !important;
+}
+.dark .border-rose-200,
+.dark .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+.dark .text-rose-600,
+.dark .text-rose-700,
+.dark .text-rose-800,
+.dark .text-rose-900,
+.dark .text-\[\#c81e56\] {
+  color: #fecdd3 !important;
+}
+
+.dark .bg-sky-50,
+.dark .bg-sky-100\/80,
+.dark .bg-blue-50 {
+  background-color: rgba(14, 165, 233, 0.2) !important;
+}
+.dark .border-sky-200,
+.dark .border-blue-200 {
+  border-color: rgba(56, 189, 248, 0.32) !important;
+}
+.dark .text-sky-600,
+.dark .text-sky-700,
+.dark .text-sky-800,
+.dark .text-sky-900,
+.dark .text-blue-600,
+.dark .text-blue-700 {
+  color: #7dd3fc !important;
+}
+
+.dark .bg-cyan-50,
+.dark .bg-cyan-100\/80,
+.dark .bg-teal-50,
+.dark .bg-teal-100\/80 {
+  background-color: rgba(20, 184, 166, 0.2) !important;
+}
+.dark .border-cyan-200,
+.dark .border-teal-200 {
+  border-color: rgba(45, 212, 191, 0.32) !important;
+}
+.dark .text-cyan-700,
+.dark .text-cyan-800,
+.dark .text-cyan-900,
+.dark .text-teal-700,
+.dark .text-teal-800 {
+  color: #5eead4 !important;
+}
+
+.dark .bg-orange-50,
+.dark .bg-orange-100\/85 {
+  background-color: rgba(249, 115, 22, 0.2) !important;
+}
+.dark .text-orange-700,
+.dark .text-orange-800 {
+  color: #fdba74 !important;
+}
+
+.dark .bg-violet-50,
+.dark .bg-violet-100\/80,
+.dark .bg-purple-50 {
+  background-color: rgba(139, 92, 246, 0.22) !important;
+}
+.dark .text-violet-600,
+.dark .text-violet-700,
+.dark .text-violet-800,
+.dark .text-purple-700 {
+  color: #d8b4fe !important;
+}
+
+/* Keep solid white text crisp on primary colored buttons */
+.dark .bg-indigo-600,
+.dark .bg-emerald-600,
+.dark .bg-rose-600,
+.dark .bg-amber-600,
+.dark .bg-teal-600,
+.dark .bg-\[\#673de6\] {
+  color: #ffffff !important;
+}
+
+/* Dark Mode Form Inputs & Placeholders */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0e0c18 !important;
+  color: #f8f7ff !important;
+  border-color: #322c54 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #746d96 !important;
+}
+
+.dark input:disabled,
+.dark select:disabled,
+.dark input[readonly] {
+  background-color: #1b1730 !important;
+  color: #9b93ba !important;
+  border-color: #282344 !important;
+}
+
+/* Dark Mode Hover States (never flash light white!) */
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/80:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-200\/70:hover {
+  background-color: #1f1a36 !important;
+}
+
+.dark .hover\:bg-indigo-50:hover,
+.dark .hover\:bg-indigo-50\/40:hover,
+.dark .hover\:bg-indigo-50\/45:hover,
+.dark .hover\:bg-indigo-50\/50:hover,
+.dark .hover\:bg-indigo-100:hover {
+  background-color: rgba(103, 61, 230, 0.24) !important;
+}
+
+.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.dark .hover\:bg-rose-50:hover,
+.dark .hover\:bg-rose-100:hover {
+  background-color: rgba(244, 63, 94, 0.25) !important;
+}
+
+.dark tbody tr:hover {
+  background-color: rgba(103, 61, 230, 0.12) !important;
+}
+
+/* Compact Table Density mode */
+.density-compact table th {
+  padding-top: 0.45rem !important;
+  padding-bottom: 0.45rem !important;
+}
+.density-compact table td {
+  padding-top: 0.45rem !important;
+  padding-bottom: 0.45rem !important;
+  font-size: 0.8125rem;
+}
+
+/* Sleek custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdc7e4;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #302852;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #673de6;
+}
